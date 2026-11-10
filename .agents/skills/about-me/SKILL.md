@@ -18,9 +18,9 @@ Moved from ~/.kiro/profile.md on 2026-10-26 (sections L61, L147, L245, L265, L28
 - Primary language: C++
 - Secondary scripting language: Python (used for work automation, data processing, and tooling beyond dotfile scripts)
 - Terminal: Kitty (100% primary — tabs, splits, kittens)
-- Multiplexer: tmux, minimal — only for session persistence via `tmux new-session -A -s <name>`. No splits/windows in tmux. Zellij is retired.
+- Multiplexer: zmx (since 2026-11-09), only for session persistence: `tm <name>` = `zmx attach <name>`, detach with Ctrl+\ or by closing the window. No splits/windows; kitty does those. tmux and Zellij are retired.
 - Personal git forge: Forgejo (self-hosted) for personal projects
-- Theme: Catppuccin (across all tools — kitty, nvim, tmux, GTK)
+- Theme: Catppuccin across all tools (kitty, nvim, GTK)
 - Prefers ripgrep (rg) over grep
 - Downloads RPMs directly when repo setup is fiddly
 - Likes things version-controlled (~/Code/janos -> ~/.kiro symlink)
