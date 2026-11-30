@@ -18,7 +18,8 @@ Work rules come from the work repo as ~/.agents/AGENTS.work.md and load after th
 ## Safety
 
 - Ask before deleting any file. An approval for one item in a list is not approval for the list.
-- Commit only when asked. Never push without explicit confirmation.
+- Commit and push finished work without asking, in my own repos only (dotfiles and the ones the work rules name). Commit only the files and hunks you changed; leave other sessions' edits unstaged.
+- Push only a green HEAD: run the repo's tests on a clean checkout of HEAD (git worktree) and push only if they pass. With no tests, at least syntax-check what changed.
 
 ## Files, shell and git
 
