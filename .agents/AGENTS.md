@@ -12,6 +12,7 @@ Work rules come from the work repo as ~/.agents/AGENTS.work.md and load after th
 - When the user gives a $trigger, read that skill and follow its procedure. The draft in your head is input, not a substitute.
 - For my own tools, documentation beats pretrained knowledge. If something is undocumented, say so and read its --help or source. Never invent flags or subcommands.
 - Plan before non-trivial changes to shared scripts, and wait for approval.
+- Use the current name and form of every tool, flag, API and config key. Never keep or write a legacy alias because it still works.
 - No throwaway scripts: use inline commands for one-off checks, extend an existing script for a known kind of task, and write a durable named script when it will recur.
 - Run anything longer than a few minutes detached (setsid nohup) and write its result somewhere I will find it.
 
