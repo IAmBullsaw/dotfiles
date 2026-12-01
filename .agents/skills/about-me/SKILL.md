@@ -17,7 +17,7 @@ Moved from ~/.kiro/profile.md on 2026-10-26 (sections L61, L147, L245, L265, L28
 - Editor: Neovim
 - Primary language: C++
 - Secondary scripting language: Python (used for work automation, data processing, and tooling beyond dotfile scripts)
-- Terminal: Kitty (100% primary — tabs, splits, kittens)
+- Terminal: Kitty (100% primary: tabs, splits, kittens)
 - Multiplexer: zmx (since 2026-11-09), only for session persistence: `tm <name>` = `zmx attach <name>`, detach with Ctrl+\ or by closing the window. No splits/windows; kitty does those. tmux and Zellij are retired.
 - Personal git forge: Forgejo (self-hosted) for personal projects
 - Theme: Catppuccin across all tools (kitty, nvim, GTK)
@@ -28,10 +28,10 @@ Moved from ~/.kiro/profile.md on 2026-10-26 (sections L61, L147, L245, L265, L28
 - Advent of Code: takes part once a year (has an aocurl helper script)
 
 ## AI Techniques
-- Playbook: `~/.agents/skills/playbook/SKILL.md` — tracks techniques, when to use them, effectiveness ratings
-- Learnings: `~/.agents/skills/learnings/SKILL.md` — distilled rules, always loaded. Quick-lookup index at top maps task types to sections.
-- Learnings context: `~/.agents/skills/learnings-context/SKILL.md` — append-only archive with the story/reasoning behind each bullet. Not auto-loaded. Read when a rule's applicability is unclear or during retros.
-- Priming prompts: `~/.agents/skills/priming-prompts/SKILL.md` — reusable role/perspective prompts to pick from
+- Playbook: `~/.agents/skills/playbook/SKILL.md`: tracks techniques, when to use them, effectiveness ratings
+- Learnings: `~/.agents/skills/learnings/SKILL.md`: distilled rules, loaded on demand as a reference skill (not always loaded). Quick-lookup index at top maps task types to sections.
+- Learnings context: `~/.agents/skills/learnings-context/SKILL.md`: append-only archive with the story/reasoning behind each bullet. Not auto-loaded. Read when a rule's applicability is unclear or during retros.
+- Priming prompts: `~/.agents/skills/priming-prompts/SKILL.md`: reusable role/perspective prompts to pick from
 - After non-trivial tasks, log what technique was used and how well it worked in the playbook results table
 - After adding a bullet to learnings.md, also append the story + transferable insight to learnings-context.md
 - Proactively flag workflow friction or repeated patterns as candidates for improvement.
@@ -48,19 +48,18 @@ Moved from ~/.kiro/profile.md on 2026-10-26 (sections L61, L147, L245, L265, L28
   - aliases.sh: git aliases (ga/gb/gc/gd/gs/gh/gl/gfp/gca...), nav (groot, ccd), make (mk/mkc/mkt), C++ compile flags (g++14/17/20)
   - functions.sh: bashrc-compile, add-alias, bm (directory bookmarks), gc (safe commit refusing master/main), llb (repo logbook), most-frequent, lazy nvm loader
   - prompt.sh: [time] git-branch [short-pwd]$ with vim indicator, caches git root per PWD change
-  - .bashrc.user: compiled module loader — auto-recompiles when any .sh is newer
+  - .bashrc.user: compiled module loader, auto-recompiles when any .sh is newer
 - Scripts: ~/dotfiles/scripts/
   - hgg.sh: history grep using rg+fzf over ~/.bash_history_master
-  - logbook.py: GPG-encrypted markdown logbook (per-repo via llb function) — no longer actively used, was an idea that faded
+  - logbook.py: GPG-encrypted markdown logbook (per-repo via llb function). No longer actively used, was an idea that faded
   - reg.py: regex match extractor (stdin pipe tool)
   - get_cmake.sh: cmake version installer
-  - modmgr.sh: interactive TUI module manager for work.sh (arrow-key menu, add/edit/remove)
-  - forgejo.py: Forgejo CLI (issues, labels, CI logs) — actively used for personal projects on self-hosted Forgejo
+  - forgejo.py: Forgejo CLI (issues, labels, CI logs), actively used for personal projects on self-hosted Forgejo
 - Helpers: ~/dotfiles/helpers/
   - update.sh: auto-pull dotfiles repo if behind remote
 - Other: nvim config, kitty config, zellij layouts (zellij is retired), theme
   - kitty modal keyboard (kitty.conf, 2026-11): `ctrl+space` enters kitty_mode (red border) for splits, tabs and windows; from there `d` opens detach_mode (move the window to tab 1-4), `w` resize_mode (blue, OS window edge by edge, `resize_step.sh`), `m` move_mode (mauve: nudge, half and quarter screen, fullscreen, center, `window_place.sh`). `shift+v` opens an enumerated Vibbe tab (`launch_enumerated.sh`). escape always returns to normal (green); the help comment at the top of the modal block lists every key.
-  - kitty/kittens/smart_nav.py: custom-written kitten for window navigation — moves to neighboring Kitty window, falls back to next/prev tab when at the edge. Used for alt+h/l navigation.
+  - kitty/kittens/smart_nav.py: custom-written kitten for window navigation. Moves to neighboring Kitty window, falls back to next/prev tab when at the edge. Used for alt+h/l navigation.
 
 ## Working style (merged from the Claude profile, 2026-10-29)
 - Act, don't ask. Short, direct answers by default; he asks for more when needed.
