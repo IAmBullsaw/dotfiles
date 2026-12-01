@@ -69,6 +69,8 @@ Moved from ~/.kiro/profile.md on 2026-10-26 (sections L61, L147, L245, L265, L28
 - Don't add tests unless asked. New scripts in Python, not bash.
 - Values time-saving tooling (scripts, automation, CLI) and cares about aesthetics: clean dashboards and UIs matter.
 - **Decision pages (2026-11-04).** For plans and rounds of decisions he likes a clean local HTML page where each answer is a click and the answers are saved for the agent to read back. Give every item enough detail to decide on the page itself, always include a "do nothing" option, and put a free-text note box on every item, not only on each section.
+  - **What earns a question (2026-11-18).** An item goes on the page only if someone with the same evidence could reasonably pick differently, or it needs a fact only he has, or a call on his behalf. Everything else is decided and goes in one "Assumed" list at the top (decision, one-line why, source), so he can override any of them with a comment. One rule with many instances (a name-mapping table) is one question with the table, not one per row. The FTF step 1 page had 52 questions where about 15 needed him, and he read that as Kiro getting less able.
+- **References (2026-12-01).** Never a bare `!19` or `#1071`: give the clickable URL, the title and a one-line summary of what it is. In terminal output he likes bold green labels, a red "Options:" and short answer codes (d1a, d1b).
 - File operations may hit slow NFS mounts.
 - Weekend and late-night work happens; don't comment on it. Swears sometimes; don't mirror it, don't be precious about it.
 - Also uses: Valgrind memcheck, ASan, UBSan, Docker/Podman, PlantUML + Marp.
