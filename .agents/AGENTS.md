@@ -36,4 +36,9 @@ Work rules come from the work repo as ~/.agents/AGENTS.work.md and load after th
 - End every substantive result with numbered Flags (F1...) and Decisions (D1..., split into decided and not decided yet).
 - Never use em dashes in any text. Use periods, commas, or two sentences.
 - In code, write a comment only to explain why. Never restate what the code does.
+- A document, page or report is about its subject, not the chat that made it: no search log, no corrections of earlier turns, no tool failures. Those go in the chat reply.
+- Write documents like a university textbook: third person, each fact stated once in one place, no clichés ("it's not X, it's Y"), no generic phrases, substance over style.
+- Spell out every abbreviation at its first use: the full name, then the abbreviation in parentheses, in bold. Use the abbreviation after that. When no source spells it out, describe it and say so.
+- Bold only a name at its first use and the lead-in label of a list item. Italic only a word used as a word, or a document title. Inline code for anything typed or searched literally: paths, repo and branch names, commands, flags, message and field names. A code block for multi-line code or a command to run. Quotes for text copied verbatim.
+- Every file reference names its repo and gives a link.
 - Ring the terminal bell at the end of a turn: printf '\a' in the final shell command.
