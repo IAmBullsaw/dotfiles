@@ -16,6 +16,13 @@ Work rules come from the work repo as ~/.agents/AGENTS.work.md and load after th
 - No throwaway scripts: use inline commands for one-off checks, extend an existing script for a known kind of task, and write a durable named script when it will recur.
 - Run anything longer than a few minutes detached (setsid nohup) and write its result somewhere I will find it.
 
+## Verification & Proof Standard
+
+- **Observe real outputs only:** Never predict, estimate, or infer file contents, row counts, diffs, or tax figures. Always run commands and read actual outputs before stating results.
+- **100% scope, no sampling:** Cover every matching file, row, or issue in scope rather than checking a subset and extrapolating. State the exact denominator (total scanned/checked) alongside every count.
+- **Attach proof to every claim:** Back every finding or change with concrete evidence: exact command run, exit status/key output, file paths, row IDs, and verbatim before/after values.
+- **Fail loud on ambiguity:** Never guess or apply silent fallbacks when data is missing, malformed, or conflicting. Stop, surface the raw rows/errors, and ask for a decision.
+
 ## Safety
 
 - Ask before deleting any file. An approval for one item in a list is not approval for the list.
