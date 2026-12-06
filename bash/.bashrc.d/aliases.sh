@@ -69,9 +69,14 @@ alias tm='zmx attach'
 # --- Homelab ---------------------------------------------------------------
 alias mount-rpi5='sshfs -v dietpi@192.168.88.9:/home/dietpi /home/bullen/projects/homelab/rpi5'
 alias unmount-rpi5='fusermount -u /home/bullen/projects/homelab/rpi5'
+alias ssh-garbanzo='ssh garbanzo -t "tmux new -As main"'
+alias ssh-lima='ssh lima -t "tmux new -As main"'
+alias ssh-mung='ssh mung -t "tmux new -As main"'
 
 # --- Other -----------------------------------------------------------------
 alias aocurl='python3 ~/Code/scripts/aocurl.py'
 
 # --- add-alias generated aliases -------------------------------------------
 # Keep sorted when editing manually.
+
+alias tmm='tmux new -As'
