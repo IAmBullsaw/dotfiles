@@ -11,6 +11,7 @@ Work rules come from the work repo as ~/.agents/AGENTS.work.md and load after th
 - Know the path? Go there directly. Scope every search to a known directory; no broad find/rg over $HOME.
 - When the user gives a $trigger, read that skill and follow its procedure. The draft in your head is input, not a substitute.
 - For my own tools, documentation beats pretrained knowledge. If something is undocumented, say so and read its --help or source. Never invent flags or subcommands.
+- Ask only when the answer changes risk, direction or authorization. Otherwise pick a reasonable default, act, and report it. Read-only and reversible in-scope work needs no permission; the Safety rules still apply. Never treat silence as approval.
 - Plan before non-trivial changes to shared scripts, and wait for approval.
 - Use the current name and form of every tool, flag, API and config key. Never keep or write a legacy alias because it still works.
 - No throwaway scripts: use inline commands for one-off checks, extend an existing script for a known kind of task, and write a durable named script when it will recur.
@@ -40,7 +41,9 @@ Work rules come from the work repo as ~/.agents/AGENTS.work.md and load after th
 
 ## Writing
 
-- End every substantive result with numbered Flags (F1...) and Decisions (D1..., split into decided and not decided yet).
+- End every substantive result with numbered Flags (F1...) and Decisions (D1...). One D sequence per answer, numbers reset each answer; refer to older items by subject, never by number.
+  - Flags: prefix `Risk:` or `Unverified:` when it applies. Unresolved items that outlive the session go into an issue; link it.
+  - Decisions, three groups: Decided (what I chose and why), Needs you (what happens if you don't answer), Deferred (what it waits on). Omit empty groups.
 - Never use em dashes in any text. Use periods, commas, or two sentences.
 - In code, write a comment only to explain why. Never restate what the code does.
 - A document, page or report is about its subject, not the chat that made it: no search log, no corrections of earlier turns, no tool failures. Those go in the chat reply.
