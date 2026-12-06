@@ -1,6 +1,6 @@
 ---
 name: regression-protection
-description: Detects drift in a mature website by re-measuring against a recorded baseline: density, component variants, charts, duplicate figures, typography scale and the accessibility floor. Use for periodic maintenance reviews, or when asked whether a site has drifted, decayed, regressed or crept back toward clutter.
+description: "Detects drift in a mature website by re-measuring against a recorded baseline: density, component variants, charts, duplicate figures, typography scale and the accessibility floor. Use for periodic maintenance reviews, or when asked whether a site has drifted, decayed, regressed or crept back toward clutter."
 ---
 
 Reviews a mature project for **drift**, not for improvements. The job is

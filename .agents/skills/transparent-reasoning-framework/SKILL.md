@@ -8,6 +8,10 @@ description: "Reference: templates for transparent, verifiable analysis: confide
 
 Templates and patterns for making AI analysis more transparent and verifiable.
 
+## Reporting
+
+The templates below are for working the problem, not for the answer. The answer shows the conclusion, the evidence that carries it, confidence, and only the assumptions and ruled-out alternatives that could change the user's next step. Do not replay intermediate steps; end with Flags and Decisions per AGENTS.md.
+
 ## Analysis Template
 
 ### 1. Confidence Declaration
