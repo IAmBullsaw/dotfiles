@@ -60,15 +60,24 @@ This happens on SIGINT, context crash, or network timeout between pre and post.
 ### 3. Check for orphaned session state
 
 Session state files (`kiro-wu-*`, `kiro-corr-*`) accumulate one per session.
-I check how many exist and whether any are from sessions that no longer have
-a corresponding `.jsonl` in `~/.kiro/sessions/cli/`.
+I check how many exist and whether any are from sessions that no longer exist
+in either of Kiro's stores. Kiro 3 keeps a chat in
+`~/.kiro/sessions/<workspace hash>/<id>/session.json` (ids `sess_<uuid>`, or a
+bare UUID for a Kiro 2 chat it took over); the old Kiro 2 store keeps
+`~/.kiro/sessions/cli/<id>.jsonl`, gzipped to `.jsonl.gz` by retention.
 
 ```bash
 for f in ~/.kiro/state/kiro-wu-*.json; do
-    sid=$(basename $f | sed 's/kiro-wu-//;s/.json//');
-    [ -f ~/.kiro/sessions/cli/${sid}.jsonl ] || echo "orphaned: $f";
+    sid=$(basename "$f" .json); sid=${sid#kiro-wu-}
+    compgen -G "$HOME/.kiro/sessions/cli/$sid.jsonl*" >/dev/null ||
+        compgen -G "$HOME/.kiro/sessions/*/$sid/session.json" >/dev/null ||
+        echo "orphaned: $f"
 done
 ```
+
+Who holds a chat open: a Kiro 3 lease `~/.kiro/session-leases/<id>.lease`
+(JSON with `pid`, `hostId`, `clientName`), or a Kiro 2 `sessions/cli/<id>.lock`.
+A lease or lock whose pid is dead is stale.
 
 ### 4. Check race condition exposure
 
