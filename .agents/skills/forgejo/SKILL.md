@@ -27,6 +27,8 @@ Rules:
 
 Why: both git and the API used to share one HTTPS app token in the machine-wide git credential store. Concurrent sessions rewriting that one slot broke each other's auth. Now git uses per-identity SSH keys and the API uses per-repo token files, both scoped per identity.
 
+**Exception: the work VDI** (decided 2026-12-08). Forgejo's git SSH is LAN-only, so the VDI has no `claude` remote, key or token files. There, push `~/dotfiles` over HTTPS to `origin` as bullen (`git push origin main`), which is how its commits have always reached Forgejo, and commit as bullen. Never store, replace or print the HTTPS credential, and never change `origin` or the identity. Forgejo API work (issues, CI) does not happen from the VDI.
+
 ## Service credentials
 
 - Before API work, require a non-empty `.git/forgejo/token-claude` belonging to the claude account, with the access the task needs (repository read, issues read/write). Never read or print a token.
