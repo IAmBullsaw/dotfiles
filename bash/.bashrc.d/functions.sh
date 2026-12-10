@@ -205,17 +205,19 @@ bm() {
     esac
 }
 
-# --- NVM lazy loader ---------------------------------------
-# Avoids the ~400ms startup penalty of sourcing nvm.sh eagerly.
+# --- NVM: default node on PATH, nvm itself lazy ------------
+# Sourcing nvm.sh costs ~400ms, so only the nvm command loads it. node/npm/npx
+# are real binaries on PATH so they also work in non-interactive shells
+# (Claude Code's shell snapshot drops single-underscore helper functions).
 if [[ -s "$NVM_DIR/nvm.sh" ]]; then
-    _nvm_load() {
-        unset -f nvm node npm npx yarn _nvm_load
-        # shellcheck source=/dev/null
-        source "$NVM_DIR/nvm.sh"
-    }
-    nvm()  { _nvm_load; nvm  "$@"; }
-    node() { _nvm_load; node "$@"; }
-    npm()  { _nvm_load; npm  "$@"; }
-    npx()  { _nvm_load; npx  "$@"; }
-    yarn() { _nvm_load; yarn "$@"; }
+    if [[ -r "$NVM_DIR/alias/default" ]]; then
+        _nvm_default=$(<"$NVM_DIR/alias/default")
+        _nvm_bin=$(ls -d "$NVM_DIR"/versions/node/v"${_nvm_default#v}"*/bin 2>/dev/null | sort -V | tail -n 1)
+        if [[ -n "$_nvm_bin" ]]; then
+            PATH="$_nvm_bin:$PATH"
+        fi
+        unset _nvm_default _nvm_bin
+    fi
+    # shellcheck source=/dev/null
+    nvm() { unset -f nvm; source "$NVM_DIR/nvm.sh"; nvm "$@"; }
 fi
